@@ -1,15 +1,19 @@
+
 import 'package:flutter/material.dart';
+
 import 'list_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController =
+  TextEditingController();
 
   final List<Map<String, dynamic>> _categories = [
     {'title': 'Makan', 'icon': Icons.restaurant, 'query': 'makan'},
@@ -19,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   void _searchHadits(String query) {
-    if (query.isNotEmpty) {
+    if (query.trim().isNotEmpty) {
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -30,14 +34,35 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Hadits Modern'),
         backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Hadits Favorit',
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritesScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -46,7 +71,10 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.teal, Colors.teal.shade700],
+                  colors: [
+                    Colors.teal,
+                    Colors.teal.shade700,
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -66,24 +94,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 8),
                   Text(
                     'Cari petunjuk dan sunnah Rasulullah SAW untuk kehidupan sehari-hari.',
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 24),
+
+            // Kolom pencarian hadits
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
                 hintText: 'Cari kata kunci (contoh: makan, shalat)...',
-                prefixIcon: const Icon(Icons.search, color: Colors.teal),
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: Colors.teal,
+                ),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.arrow_forward),
-                  onPressed: () => _searchHadits(_searchController.text),
+                  onPressed: () =>
+                      _searchHadits(_searchController.text),
                 ),
                 filled: true,
                 fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                contentPadding:
+                const EdgeInsets.symmetric(vertical: 0),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -91,16 +129,25 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               onSubmitted: _searchHadits,
             ),
+
             const SizedBox(height: 24),
+
             const Text(
               'Kategori Populer',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
+
             const SizedBox(height: 12),
+
+            // Daftar kategori
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate:
+              const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
@@ -109,15 +156,17 @@ class _HomeScreenState extends State<HomeScreen> {
               itemCount: _categories.length,
               itemBuilder: (context, index) {
                 final cat = _categories[index];
+
                 return InkWell(
                   onTap: () => _searchHadits(cat['query']),
+                  borderRadius: BorderRadius.circular(12),
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.04),
+                          color: Colors.black.withValues(alpha: 0.04),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -130,7 +179,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(width: 8),
                         Text(
                           cat['title'],
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),

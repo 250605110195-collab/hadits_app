@@ -1,3 +1,4 @@
+
 class Hadits {
   final int number;
   final String arab;
@@ -9,11 +10,21 @@ class Hadits {
     required this.translation,
   });
 
+  // Mengubah data JSON menjadi objek Hadits
   factory Hadits.fromJson(Map<String, dynamic> json) {
     return Hadits(
-      number: json['number'],
-      arab: json['arab'],
-      translation: json['id'],
+      number: (json['number'] as num).toInt(),
+      arab: json['arab'].toString(),
+      translation: json['id'].toString(),
     );
+  }
+
+  // Mengubah objek Hadits menjadi data JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'number': number,
+      'arab': arab,
+      'id': translation,
+    };
   }
 }
